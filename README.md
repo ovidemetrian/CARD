@@ -9,4 +9,4 @@ A business card built like the control panels Ovi designs. It's a PWA, installab
 - **Call · Text · Work · Share**
 - **Lights** fader dims the room. **Signature** plays a short synthesized sound mark.
 
-Concept & design: Ovi Demetrian · built with Claude
+Design by Ovi Demetrian · built with Claude
