@@ -10,3 +10,6 @@ A business card built like the control panels Ovi designs. It's a PWA, installab
 - **Lights** fader dims the room. **Signature** plays a short synthesized sound mark.
 
 Design by Ovi Demetrian · built with Claude
+
+## License
+© 2026 Ovidiu Demetrian (Ovi) / Media Content Delivery LLC. All rights reserved. See [LICENSE](LICENSE). No reuse, redistribution or AI training without written permission.
