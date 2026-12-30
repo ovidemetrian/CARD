@@ -30,9 +30,9 @@ button{font:inherit;color:inherit}
 .bg{position:fixed;inset:0;overflow:hidden;background:linear-gradient(90deg,#4a1d00 0%,#3a1a3a 45%,#0a1440 75%,var(--navy) 100%);
   filter:brightness(calc(.18 + .82*var(--lights))) saturate(calc(.6 + .4*var(--lights)));transition:filter .15s}
 .blob{position:absolute;border-radius:50%;filter:blur(7vmax);mix-blend-mode:screen}
-.b1{width:75vmax;height:75vmax;left:-28vmax;top:-12vmax;background:radial-gradient(circle,#ffc23a 0,#ff6a00 40%,transparent 70%);animation:l1 24s ease-in-out infinite alternate}
-.b2{width:70vmax;height:70vmax;right:-30vmax;bottom:-18vmax;background:radial-gradient(circle,#3d7dff 0,#0b2aa0 45%,transparent 70%);animation:l2 28s ease-in-out infinite alternate}
-.b3{width:40vmax;height:40vmax;left:30vw;top:40vh;background:radial-gradient(circle,#ff4d2e 0,transparent 65%);opacity:.55;animation:l3 19s ease-in-out infinite alternate}
+.blob.b1{width:75vmax;height:75vmax;left:-28vmax;top:-12vmax;background:radial-gradient(circle,#ffc23a 0,#ff6a00 40%,transparent 70%);animation:l1 24s ease-in-out infinite alternate}
+.blob.b2{width:70vmax;height:70vmax;right:-30vmax;bottom:-18vmax;background:radial-gradient(circle,#3d7dff 0,#0b2aa0 45%,transparent 70%);animation:l2 28s ease-in-out infinite alternate}
+.blob.b3{width:40vmax;height:40vmax;left:30vw;top:40vh;background:radial-gradient(circle,#ff4d2e 0,transparent 65%);opacity:.55;animation:l3 19s ease-in-out infinite alternate}
 .edge{position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(2,6,23,.92) 100%)}
 .rays{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;
   background:repeating-conic-gradient(from 0deg,rgba(255,235,200,.07) 0 3deg,transparent 3deg 14deg);
@@ -126,10 +126,15 @@ input[type=range]::-moz-range-thumb{width:4.4em;height:4.4em;border-radius:1em;b
 
 /* page 2 — about / readme */
 .p2 h2{font-size:5.6em;margin:.4em 0 .3em;font-weight:800}
-.p2 .lead{font-size:3em;line-height:1.45;color:#ffe6b8;margin:0 0 2em}
-.box{border-radius:2.6em;padding:3em 3.6em;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);margin-bottom:2.2em}
-.box h3{font-size:2.6em;margin:0 0 .5em;color:var(--amber);letter-spacing:.06em}
-.box p{font-size:2.6em;margin:.35em 0;line-height:1.45;color:rgba(255,255,255,.85)}
+.p2 .lead{font-size:3em;line-height:1.35;color:#ffe6b8;margin:0 0 .6em}
+.p2 h2{margin:0 0 .2em;line-height:1.1}
+.origin{display:flex;align-items:center;gap:3em;margin-bottom:1.8em}
+.origin img{width:27em;height:27em;flex:none;border-radius:2.6em;border:1px solid rgba(255,255,255,.25);object-fit:cover}
+.origin h3{font-size:2.6em;margin:0 0 .4em;color:var(--amber);letter-spacing:.06em}
+.origin p{font-size:2.7em;margin:0;line-height:1.4;color:rgba(255,255,255,.88)}
+.box{border-radius:2.6em;padding:1.9em 3.2em;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);margin-bottom:1.6em}
+.box h3{font-size:2.6em;margin:0 0 .3em;color:var(--amber);letter-spacing:.06em}
+.box p{font-size:2.6em;margin:.2em 0;line-height:1.4;color:rgba(255,255,255,.85)}
 .box a{color:#9fc0ff}
 .credit{margin-top:auto;font-size:2.2em;color:rgba(255,255,255,.55);text-align:center}
 .credit b{color:#fff}
@@ -138,11 +143,20 @@ input[type=range]::-moz-range-thumb{width:4.4em;height:4.4em;border-radius:1em;b
 .dot{width:1.5em;height:1.5em;border-radius:50%;background:rgba(255,255,255,.3);border:0;padding:0;cursor:pointer}
 .dot.on{background:var(--amber);box-shadow:0 0 1.2em var(--amber)}
 
-/* floating MADE BY OVI badge */
-#badge{position:fixed;right:3vmin;bottom:3vmin;z-index:10;padding:.7em 1.2em;border-radius:2em;cursor:grab;touch-action:none;user-select:none;
-  font:800 clamp(10px,1.6vmin,15px)/1 -apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:.14em;color:#1a0d00;
-  background:linear-gradient(90deg,var(--amber),var(--orange));animation:glow 3s ease-in-out infinite}
-@keyframes glow{0%,100%{box-shadow:0 0 10px rgba(255,176,32,.6)}50%{box-shadow:0 0 26px rgba(255,120,0,.95),0 0 4px #fff}}
+/* OVI STYLE BADGE: glass pill, top-right, glowing amber/blue then red/amber */
+#badge{position:fixed;top:12px;right:12px;z-index:30;padding:7px 14px;border-radius:999px;
+  font:800 11px/1 Helvetica,Arial,sans-serif;letter-spacing:.22em;color:#fff;
+  cursor:pointer;touch-action:none;user-select:none;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  box-shadow:0 0 14px rgba(244,179,34,.55),0 0 28px rgba(58,123,255,.35);
+  animation:badgeGlow 3.5s ease-in-out infinite;
+  transition:transform .7s cubic-bezier(.3,1.7,.45,1)}   /* the spring-back */
+@keyframes badgeGlow{50%{box-shadow:0 0 20px rgba(255,80,90,.6),0 0 36px rgba(244,179,34,.4)}}
+#badge .bw{display:inline-block;overflow:hidden;vertical-align:top;white-space:nowrap}
+#badge .bt{display:inline-block;will-change:transform}
+#badge .palm{letter-spacing:0;font-size:1.25em;line-height:0;vertical-align:-.08em}
+@media (prefers-reduced-motion:reduce){#badge{animation:none}}
 
 #toast{position:fixed;left:50%;bottom:12vmin;transform:translateX(-50%) translateY(20px);opacity:0;z-index:11;
   padding:12px 18px;border-radius:14px;background:rgba(0,0,0,.85);font-size:14px;transition:.3s;pointer-events:none;white-space:nowrap}
@@ -202,19 +216,24 @@ input[type=range]::-moz-range-thumb{width:4.4em;height:4.4em;border-radius:1em;b
     <!-- PAGE 2 — about / readme -->
     <section class="page p2">
       <h2>A card you operate</h2>
-      <p class="lead">This card is built like the control panels I design: scenes, keys and one fader that brings up light and sound together.</p>
+      <p class="lead">Built like the control panels I design.</p>
+      <div class="origin">
+        <img src="original-card.jpg" alt="Ovi Demetrian's printed Media Content Delivery card, media architect, on polished stone under yellow, green, red and blue lights" draggable="false">
+        <div><h3>THE ORIGINAL CARD</h3>
+        <p><b>“Media architect”</b> is how a CEO always introduced me, after I designed and built his company's presentation room. It's the title on my printed card.</p></div>
+      </div>
       <div class="box">
         <h3>WHAT EACH CONTROL DOES</h3>
-        <p><b>The green tag</b> saves my number and details to your phone in one tap.</p>
-        <p><b>The three tiles</b> open my work: Media Content Delivery, Smart Homes by Ovi and my EPIC HOME panel.</p>
+        <p><b>Green tag</b> saves my contact to your phone in one tap.</p>
+        <p><b>Three tiles</b> open my work: AV, smart homes, EPIC HOME.</p>
         <p><b>Call · Text · Email</b> reach me directly.</p>
-        <p><b>Light · Sound</b> raises the room and the sound together, like a scene fade.</p>
-        <p>Portfolio: <a href="https://ovidemetrian.github.io/my-future-past/" target="_blank" rel="noopener">ovidemetrian.github.io/my-future-past</a></p>
+        <p><b>Light · Sound</b> raises the room and the sound together.</p>
       </div>
       <div class="box">
         <h3>KEEP IT</h3>
-        <p><b>iPhone:</b> Safari → Share → Add to Home Screen · <b>Android:</b> Chrome → Install app</p>
-        <p>More: <a href="https://www.smarthomesbyovi.com" target="_blank" rel="noopener">smarthomesbyovi.com</a> · <a href="https://www.mediacontentdelivery.com" target="_blank" rel="noopener">mediacontentdelivery.com</a></p>
+        <p><b>iPhone:</b> Safari → Share → Add to Home Screen</p>
+        <p><b>Android:</b> Chrome → Install app</p>
+        <p>Portfolio: <a href="https://ovidemetrian.github.io/my-future-past/" target="_blank" rel="noopener">ovidemetrian.github.io/my-future-past</a></p>
       </div>
       <p class="credit"><b>Design by Ovi Demetrian</b> · built with Claude</p>
     </section>
@@ -222,6 +241,7 @@ input[type=range]::-moz-range-thumb{width:4.4em;height:4.4em;border-radius:1em;b
   </div>
 </main>
 
+<div id="badge" role="button" tabindex="0" aria-label="Made by Ovi: about this card"><span class="bw"><span class="bt"><span class="b1">MADE BY&nbsp;</span><span class="b2">OVI</span><span class="b3">&nbsp;STYLE <span class="palm">🫴</span></span></span></span></div>
 <div id="toast"></div>
 
 <script>
@@ -425,6 +445,49 @@ $('#stage').addEventListener('pointerup', e => { if (sx===null) return; const dx
   s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%';
   s.style.animationDelay=(Math.random()*5).toFixed(2)+'s'; s.style.animationDuration=(3+Math.random()*4).toFixed(2)+'s';
   const z=1+Math.random()*2.5; s.style.width=s.style.height=z+'px'; box.appendChild(s); } })();
+
+// OVI STYLE BADGE (from the kit, Ovi-Style-/badge)
+(function () {
+  "use strict";
+  var b = document.getElementById("badge");
+  if (!b) return;
+
+  // elastic: the further you pull, the harder it resists; let go and it springs home
+  var bx = 0, by = 0, pulling = false;
+  b.addEventListener("pointerdown", function (e) { pulling = true; b.setPointerCapture(e.pointerId); bx = e.clientX; by = e.clientY; b.style.transition = "none"; });
+  b.addEventListener("pointermove", function (e) {
+    if (!pulling) return;
+    var dx = e.clientX - bx, dy = e.clientY - by, d = Math.hypot(dx, dy) || 1, k = 60 * Math.tanh(d / 120) / d;
+    b.style.transform = "translate(" + (dx * k).toFixed(1) + "px," + (dy * k).toFixed(1) + "px)";
+  });
+  function release() { if (!pulling) return; pulling = false; b.style.transition = ""; b.style.transform = "translate(0,0)"; }
+  b.addEventListener("pointerup", release);
+  b.addEventListener("pointercancel", release);
+
+  // the words: MADE BY OVI -> OVI STYLE 🫴 -> back, on a 9-second loop
+  function show() {
+    var bw = b.querySelector(".bw"), bt = b.querySelector(".bt"), b1 = b.querySelector(".b1"), b2 = b.querySelector(".b2"), b3 = b.querySelector(".b3");
+    var w1 = b1.getBoundingClientRect().width, w2 = b2.getBoundingClientRect().width, w3 = b3.getBoundingClientRect().width;
+    if (!w1 || !bt.animate) return;
+    bw.style.width = Math.ceil(Math.max(w1 + w2, w2 + w3)) + "px";
+    [bt, b1, b3].forEach(function (el) { el.getAnimations && el.getAnimations().forEach(function (a) { a.cancel(); }); });
+    var T = { duration: 9000, iterations: Infinity }, ease = "cubic-bezier(.6,0,.3,1)";
+    bt.animate([{ transform: "translateX(0)", offset: 0 }, { transform: "translateX(0)", offset: .3, easing: ease },
+      { transform: "translateX(" + (-w1) + "px)", offset: .45 }, { transform: "translateX(" + (-w1) + "px)", offset: .8, easing: ease },
+      { transform: "translateX(0)", offset: .95 }, { transform: "translateX(0)", offset: 1 }], T);
+    // MADE BY fades as it leaves, STYLE 🫴 fades in as it arrives, so the two never show at once
+    b1.animate([{ opacity: 1, offset: 0 }, { opacity: 1, offset: .3 }, { opacity: 0, offset: .42 }, { opacity: 0, offset: .83 }, { opacity: 1, offset: .95 }, { opacity: 1, offset: 1 }], T);
+    b3.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: .33 }, { opacity: 1, offset: .45 }, { opacity: 1, offset: .8 }, { opacity: 0, offset: .92 }, { opacity: 0, offset: 1 }], T);
+  }
+  show();
+  if (document.fonts) document.fonts.ready.then(show);
+})();
+// A tap on the badge opens the About page (a pull only stretches it); tap again to come back
+(() => { const b = $('#badge'); let x = 0, y = 0;
+  b.addEventListener('pointerdown', e => { x = e.clientX; y = e.clientY; });
+  b.addEventListener('pointerup', e => { if (Math.hypot(e.clientX-x, e.clientY-y) < 8) go(page ? 0 : 1); });
+  b.addEventListener('keydown', e => { if (e.key==='Enter' || e.key===' ') { e.preventDefault(); go(page ? 0 : 1); } });
+})();
 </script>
 </body>
 </html>

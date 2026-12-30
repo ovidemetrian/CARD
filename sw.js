@@ -1,6 +1,6 @@
 // Ovi Card — service worker. Page: network-first (updates show right away), offline fallback from cache.
-const V = 'ovi-card-v4-r1';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './ovi.vcf'];
+const V = 'ovi-card-v5';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './ovi.vcf', './original-card.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))));
